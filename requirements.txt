@@ -1,0 +1,5 @@
+openai>=1.0.0
+python-dotenv
+pandas
+openpyxl
+selenium>=4.0.0

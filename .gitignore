@@ -1,0 +1,47 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Data files (may contain sensitive info)
+*.xlsx
+*.xls
+*.csv
+target_companies.tsv
+application_tracking.xlsx
+boss_applied.json
+sent_emails.txt
+
+# Generated content
+generated_emails/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Selenium
+chromedriver.exe
+geckodriver.exe
+
+# Temporary files
+temp/
+tmp/
+*.tmp
