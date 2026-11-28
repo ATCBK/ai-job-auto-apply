@@ -1,0 +1,33 @@
+# Include documentation
+include README.md
+include LICENSE
+include QUICKSTART.md
+include CHECKLIST.md
+
+# Include configuration files
+include pyproject.toml
+include setup.py
+include requirements.txt
+
+# Include data files
+include *.tsv
+include *.xlsx
+
+# Include template files
+include resume_template.md
+recursive-include ai_job_apply/templates *
+
+# Include package data
+recursive-include ai_job_apply *.py *.md *.yaml *.yml
+
+# Exclude development and build artifacts
+exclude .env
+exclude .env.local
+prune .git
+prune __pycache__
+prune *.egg-info
+prune .pytest_cache
+prune .mypy_cache
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *~

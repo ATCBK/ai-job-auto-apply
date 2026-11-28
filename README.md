@@ -1,92 +1,95 @@
 # AI Job Auto Apply
 
-> 🚀 AI实习/工作岗位自动化投递系统
+> 🚀 AI实习/工作岗位自动化投递CLI工具
 
 针对AI Agent、大模型应用、AI全栈等岗位的自动化求职投递工具。支持邮件批量投递、Boss直聘自动投递、投递效果追踪。
 
-## ✨ 功能特性
+## 📦 安装
 
-- **📧 邮件批量投递** - 自动发送求职邮件，支持QQ邮箱/Gmail
-- **🤖 Boss直聘自动投递** - Selenium自动化，一键投递多个职位
-- **📊 77家AI初创公司数据库** - 精选小型AI初创公司，含招聘邮箱
-- **📈 投递效果追踪** - 自动记录回复率、面试率
-- **🎯 智能匹配** - 按公司规模、融资阶段、业务方向优先级排序
+```bash
+# 从PyPI安装（发布后）
+pip install ai-job-apply
 
-## 📦 包含数据
+# 从GitHub安装
+pip install git+https://github.com/ATCBK/ai-job-auto-apply.git
 
-| 文件 | 说明 |
-|------|------|
-| `AI初创公司投递清单_最终版.xlsx` | 77家AI初创公司（有邮箱） |
-| `beijing_ai_startups.tsv` | 北京39家AI初创 |
-| `shanghai_shenzhen_ai_startups.tsv` | 上海25家+深圳15家 |
-| `small_startups_other_cities.tsv` | 杭州/成都/其他30家 |
+# 本地开发安装
+git clone https://github.com/ATCBK/ai-job-auto-apply.git
+cd ai-job-auto-apply
+pip install -e .
+```
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+```bash
+# 1. 初始化配置
+ai-job-apply init
+
+# 2. 配置邮箱
+ai-job-apply config set email.sender "your@qq.com"
+ai-job-apply config set email.password "授权码"
+
+# 3. 查看公司列表
+ai-job-apply companies list
+
+# 4. 生成邮件内容
+ai-job-apply email generate
+
+# 5. 发送邮件
+ai-job-apply email send --dry-run    # 预览
+ai-job-apply email send              # 实际发送
+
+# 6. 查看投递状态
+ai-job-apply track status
+```
+
+## 📋 命令列表
 
 ```bash
-pip install -r requirements.txt
+ai-job-apply --help                    # 显示帮助
+ai-job-apply --version                 # 显示版本
+
+# 初始化
+ai-job-apply init                      # 初始化配置文件
+
+# 配置管理
+ai-job-apply config show               # 显示当前配置
+ai-job-apply config set KEY VALUE      # 设置配置项
+ai-job-apply config path               # 显示配置文件路径
+
+# 公司管理
+ai-job-apply companies list            # 列出所有公司
+ai-job-apply companies list --city 北京  # 按城市筛选
+ai-job-apply companies list --tier 1   # 按优先级筛选
+ai-job-apply companies import FILE     # 从文件导入公司
+ai-job-apply companies export FILE     # 导出公司列表
+ai-job-apply companies search KEYWORD  # 搜索公司
+
+# 邮件管理
+ai-job-apply email template show       # 显示邮件模板
+ai-job-apply email template set FILE   # 设置邮件模板
+ai-job-apply email generate            # 生成所有邮件
+ai-job-apply email generate --company "公司名"  # 为指定公司生成
+ai-job-apply email preview COMPANY     # 预览邮件内容
+ai-job-apply email send                # 发送所有邮件
+ai-job-apply email send --company "公司名"  # 发送给指定公司
+ai-job-apply email send --dry-run      # 模拟发送
+
+# 投递追踪
+ai-job-apply track status              # 查看投递状态统计
+ai-job-apply track update COMPANY      # 更新某公司状态
+ai-job-apply track export              # 导出追踪报告
+
+# Boss直聘
+ai-job-apply boss login                # Boss直聘登录
+ai-job-apply boss search KEYWORD       # 搜索职位
+ai-job-apply boss apply                # 自动投递
+ai-job-apply boss apply --max 30       # 限制投递数量
 ```
 
-### 2. 配置环境变量
+## 📊 内置数据
 
-```bash
-cp .env.example .env
-# 编辑 .env 填入：
-# - DEEPSEEK_API_KEY（可选，用于AI生成内容）
-# - EMAIL_SENDER（QQ邮箱）
-# - EMAIL_PASSWORD（QQ邮箱授权码）
-```
-
-### 3. 启动
-
-```bash
-# 交互式控制台
-python cli.py
-
-# 或直接运行
-python main.py          # 生成投递内容
-python send_emails.py   # 发送邮件
-python tracker.py       # 查看统计
-```
-
-## 📁 项目结构
-
-```
-auto_apply/
-├── cli.py                 # 交互式控制台（主入口）
-├── main.py                # 内容生成引擎
-├── send_emails.py         # 邮件批量发送
-├── web_auto_apply.py      # Boss直聘自动投递
-├── tracker.py             # 效果追踪分析
-├── import_companies.py    # 公司数据导入
-├── merge_companies.py     # 数据合并工具
-├── test_api.py            # API测试工具
-│
-├── .env.example           # 环境变量模板
-├── requirements.txt       # Python依赖
-├── start.bat              # Windows一键启动
-│
-├── resume_template.md     # 简历模板
-├── target_companies_template.tsv  # 公司列表模板
-│
-├── README.md              # 本文件
-├── QUICKSTART.md          # 快速上手指南
-├── PROJECT_OVERVIEW.md    # 项目详解
-└── RESEARCH_REPORT.md     # 公司研究报告
-```
-
-## 📊 公司数据统计
-
-通过4个并行AI Agent研究，收集了：
-
-- **总计**: 206家公司
-- **有邮箱**: 77家
-- **Tier 1 高优先级**: 63家
-- **Tier 2 中优先级**: 14家
-
-### 城市分布
+包含77家精选AI初创公司数据（有招聘邮箱）：
 
 | 城市 | 数量 |
 |------|------|
@@ -104,29 +107,47 @@ auto_apply/
 4. **弘玑科技** - hr@cyclone-robotics.com（上海，RPA+AI）
 5. **幂律智能** - contact@modulus.ai（北京，法律AI）
 
-## 🔧 配置说明
+## ⚙️ 配置说明
+
+配置文件位置：`~/.ai-job-apply/config.yaml`
 
 ### QQ邮箱配置
 
-1. 登录 [mail.qq.com](https://mail.qq.com)
-2. 设置 → 账户 → POP3/IMAP/SMTP服务
-3. 开启服务并生成授权码
-4. 在 `.env` 中填入：
-
-```env
-EMAIL_SENDER=你的QQ邮箱@qq.com
-EMAIL_PASSWORD=授权码（不是QQ密码）
-SMTP_SERVER=smtp.qq.com
-SMTP_PORT=465
+```yaml
+email:
+  sender: "your@qq.com"
+  password: "授权码"  # 不是QQ密码
+  smtp_server: "smtp.qq.com"
+  smtp_port: 465
 ```
 
-### API配置（可选）
+### API配置（可选，用于AI生成内容）
 
-如需AI生成个性化内容：
+```yaml
+openai:
+  api_key: "sk-xxx"
+  base_url: "https://api.deepseek.com/v1"
+  model: "deepseek-chat"
+```
 
-```env
-DEEPSEEK_API_KEY=sk-xxx
-DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
+## 📁 项目结构
+
+```
+ai_job_apply/
+├── __init__.py          # 包入口
+├── __main__.py          # python -m 入口
+├── cli.py               # Click CLI命令
+├── core/
+│   ├── config.py        # 配置管理
+│   ├── email_sender.py  # 邮件发送
+│   ├── content_generator.py  # AI内容生成
+│   ├── tracker.py       # 投递追踪
+│   └── boss_zhipin.py   # Boss直聘自动化
+├── data/
+│   ├── companies.py     # 公司数据管理
+│   └── templates/       # 邮件模板
+└── utils/
+    └── helpers.py       # 工具函数
 ```
 
 ## 📈 使用建议
@@ -143,6 +164,23 @@ DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
 - Boss直聘建议每天不超过30个职位
 - 重点公司建议人工润色邮件内容
 - 72小时未回复可发follow-up
+
+## 🔧 开发
+
+```bash
+# 克隆项目
+git clone https://github.com/ATCBK/ai-job-auto-apply.git
+cd ai-job-auto-apply
+
+# 安装开发依赖
+pip install -e ".[dev]"
+
+# 运行测试
+pytest
+
+# 代码格式化
+black ai_job_apply/
+```
 
 ## 📄 License
 
